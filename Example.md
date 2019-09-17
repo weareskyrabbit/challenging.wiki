@@ -6,28 +6,28 @@ int main(void) {
 }
 ```
 # IR
+## Constants
+```
+String_{ value:"hello world" }
+```
+## Functions
 ```
 Function{
   name:"main"
   type:INT
+  arguments=[void]
+  symbols:[]
   blocks:[
     BasicBlock{
       name:"entry"
       instructions:[
-        Print{
-          String_{
-            offset:0
-            value:"hello world"
-          }
-        }
-        Return{
-        }
+        Print{ Costants[0] }
+        Return{}
       ]
     }
   ]
 }
 ```
-
 # hello.ir
 ```
 @c0 = "hello world"
