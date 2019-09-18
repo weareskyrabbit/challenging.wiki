@@ -21,7 +21,7 @@ Function{
     BasicBlock{
       name:"entry"
       instructions:[
-        Print{ Costants[0] }
+        Print{ Constants[0] }
         Return{}
       ]
     }
@@ -39,12 +39,13 @@ Function{
 ```
 # hello.wc
 ```
-0xdeadbeef
-0x01000000  1
-0x00000000  0
-0x01000000  1
-0x0c000000  12
-0x6c6c6568  "hello world"
+0xdeadbeef  magic
+0x01000000  entry point 1
+0x00000000  registers size 0
+0x00000000  references size 0
+0x01000000  tag 1
+0x0c000000  size 12
+0x6c6c6568  value "hello world"
 0x6f77206f
 0x00646c72
 0x01000000  1
@@ -59,4 +60,20 @@ Function{
 0x00646c72
 0x30000000  print c0
 0x02000000  return 0
+```
+# hello.s
+```
+        .text
+.Lc0:
+        .ascii "hello world\0"
+.globl _main
+_main:
+        push    rbp
+        mov     rbp, rsp
+        mov     rdi, [.Lc0]
+        int     0x21        ;syscall
+        mov     rax, 0     
+        mov     rsp, rbp
+        pop     rbp
+        ret
 ```
