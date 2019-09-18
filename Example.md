@@ -70,8 +70,8 @@ Function{
 _main:
         push    rbp
         mov     rbp, rsp
-        mov     rax, 0x9
         mov     rdi, [.Lc0]
+        mov     rax, 0x9
         int     0x21        ;syscall
         mov     rax, 0     
         mov     rsp, rbp
