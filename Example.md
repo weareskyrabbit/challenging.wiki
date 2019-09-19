@@ -55,24 +55,24 @@ Function{
 ```
 # Memory
 ```
-0x6c6c6568  "hello world"
-0x6f77206f
-0x00646c72
-0x30000000  print c0
-0x02000000  return 0
+0x# | 0x6c6c6568  "hello world"
+    | 0x6f77206f
+    | 0x00646c72
+0x0 | 0x########  c0
+0x1 | 0x30000000  print c0
+0x2 | 0x02000000  return 0
 ```
 # hello.s
 ```
-        .text
+.intel_syntax noprefix
 .Lc0:
         .ascii "hello world\0"
-.globl _main
+.globl  _main
 _main:
         push    rbp
         mov     rbp, rsp
         mov     rdi, [.Lc0]
-        mov     rax, 0x9
-        int     0x21        ;syscall
+        call    _printf
         mov     rax, 0     
         mov     rsp, rbp
         pop     rbp
